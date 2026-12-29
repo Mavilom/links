@@ -38,7 +38,7 @@
             <h2 id="section-title">Central de acessos</h2></div>
             <span id="counter"></span>
     </section>
-    <nav class="manual-filters" id="manual-filters" aria-label="Fabricantes de manuais" hidden><button data-vendor="all" class="active" aria-pressed="true">Todos</button><button data-vendor="suntech" aria-pressed="false">Suntech</button><button data-vendor="multiportal" aria-pressed="false">MultiPortal</button><button data-vendor="queclink" aria-pressed="false">Queclink</button></nav>
+    <nav class="manual-filters" id="manual-filters" aria-label="Fabricantes de manuais" hidden><button data-vendor="all" class="active" aria-pressed="true">Todos</button><button data-vendor="suntech" aria-pressed="false">Suntech</button><button data-vendor="multiportal" aria-pressed="false">MultiPortal</button><button data-vendor="queclink" aria-pressed="false">Queclink</button><button data-vendor="hikvision" aria-pressed="false">Hikvision</button></nav>
     <section class="grid" id="grid"></section>
     <div class="empty" id="empty" hidden><b>Nenhuma ferramenta encontrada</b>
         <span>Tente buscar por outro nome ou escolha outra categoria.</span>
@@ -470,7 +470,18 @@ const manualLinks=[
     "https://www.queclink.com/ptbr/product-detail/gv350mg",
     0,
     "queclink"
-  ]
+  ],
+["Hikvision — Central de documentação","Portal oficial de downloads, manuais, ferramentas e firmware","HK","manuais","https://www.hikvision.com/en/support/download/",1,"hikvision"],
+["Hikvision — G40 Pro — Manual do usuário","PDF oficial em inglês: configuração, gravação, ADAS, DSM e autenticação","HK","manuais","https://assets.hikvision.com/prd/public/all/doc/m000163537/UD42995B_Baseline_G40-Pro-Industry-Dashcam_User-Manual_V1.0_20250527.pdf",1,"hikvision"],
+["Hikvision — G40 Pro — Guia de instalação","PDF oficial em inglês: montagem, chicotes, câmeras e configuração","HK","manuais","https://assets.hikvision.com/prd/normal/all/doc/sm000110323/Installation-Guide-of-G40-PRO-V1.0_250512.pdf",0,"hikvision"],
+["Hikvision — G40 Pro — Ficha técnica","PDF oficial em português: AE-DI5052-G40 PRO, especificações e recursos","HK","manuais","https://www.hikvision.com/content/dam/hikvision/pt-br/AE-DI5052-G40-PRO_datasheet_PTBR.pdf",0,"hikvision"],
+["Hikvision — G40 Pro — Downloads do modelo","Página oficial: documentação técnica e firmware por variante","HK","manuais","https://www.hikvision.com/hk-mo/products/onboard-security/dash-cameras/dash-cameras/ae-di5052-g40-pro-overseas-/",0,"hikvision"],
+["Hikvision — G40 — Manual do usuário","PDF oficial em inglês: AE-DI2032-G40, operação e configuração","HK","manuais","https://assets.hikvision.com/prd/public/all/doc/m000071540/Baseline_G40_Industry-Dashcam_User-Manual_V1.0_20230802.pdf",1,"hikvision"],
+["Hikvision — G40 — Downloads do modelo","Página oficial: manual, guia rápido, ficha técnica e firmware","HK","manuais","https://www.hikvision.com/hk-mo/products/onboard-security/dash-cameras/dash-cameras/ae-di2032-g40-overseas-/",0,"hikvision"],
+["Hikvision — G40 V2 — Guia rápido de instalação","PDF oficial em inglês; exclusivo da versão V2","HK","manuais","https://assets.hikvision.com/prd/normal/all/doc/m000178866/G40_V2_Baseline_Dashcam_QSG_V1.0.0_20251231.pdf",0,"hikvision"],
+["Hikvision — G4 — Manual de instalação","PDF oficial em português: instalação e configuração da plataforma","HK","manuais","https://www.hikvision.com/content/dam/hikvision/pt-br/datasheets-mobile/ae-di5042-g4/Manual-Dashcam-aedi5042g4---G4---pt.pdf",0,"hikvision"],
+["Hikvision — Integrações de videotelemetria","Lista oficial de integrações Hikvision Brasil, incluindo FullTrack","HK","manuais","https://www.hikvision.com/pt-br/Partners/technology-partners/lista-de-integracoes/",0,"hikvision"],
+["Hikvision — Hik-Connect e HikCentral","Downloads oficiais de software Hikvision Brasil","HK","manuais","https://www.hikvision.com/pt-br/support/download/software/",0,"hikvision"]
 ];
 links.push(...manualLinks);
 const grid=document.querySelector('#grid');grid.innerHTML=links.map(x=>`<a class="card ${x[5]?'featured':''}" data-category="${x[3]}" data-vendor="${x[6]||''}" href="${x[4]}" target="_blank" rel="noopener"><span class="icon">${x[2]}</span><span class="copy"><b>${x[0]}</b><small>${x[1]}</small></span><span class="arrow">↗</span></a>`).join('');
