@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=manuals-1"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=satellite-motion-2"></head>
 <body>
     <div class="ambient one"></div>
     <div class="ambient two"></div>
@@ -18,6 +18,7 @@
                 <p class="intro">Encontre plataformas, ferramentas técnicas, documentos e treinamentos com rapidez.</p>
             </div>
         <div class="orbit-art" aria-hidden="true"><div class="orbit-halo"></div><div class="orbit-track orbit-track-a"></div><div class="orbit-track orbit-track-b"></div><div class="orbit-star orbit-star-a"></div><div class="orbit-star orbit-star-b"></div><div class="orbit-star orbit-star-c"></div><div class="satellite-float"><div class="satellite"><div class="sat-panel sat-panel-left"></div><div class="sat-panel sat-panel-right"></div><div class="sat-connector"></div><div class="sat-body"><span class="sat-body-detail"></span><span class="sat-status"></span></div><div class="sat-mast"></div><div class="sat-dish"><span></span></div><div class="sat-signal"><i></i><i></i><i></i></div></div></div></div>
+        <button type="button" class="satellite-toggle" id="satellite-toggle">Pausar satélite</button>
         <label class="search">
             <svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
             <input id="search" type="search" placeholder="Buscar uma ferramenta..." autocomplete="off"><kbd>Ctrl K</kbd>
@@ -479,4 +480,26 @@ function update(){const q=norm(search.value.trim());let n=0;const isManual=categ
 buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===category));b.onclick=()=>{buttons.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});category=b.dataset.filter;setVendor('all');update()}});
 vendorButtons.forEach(b=>b.addEventListener('click',()=>{setVendor(b.dataset.vendor);update()}));
 search.oninput=update;document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();update()}};document.querySelector('#year').textContent=new Date().getFullYear();update();
+</script>
+<script>
+(function(){
+  const toggle=document.getElementById('satellite-toggle');
+  const root=document.documentElement;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let preference=null;
+  try{preference=localStorage.getItem('avistar-satellite-motion')}catch(e){}
+  function render(){
+    const enabled=preference==='on'||(preference!=='off'&&!reduced.matches);
+    root.dataset.satelliteMotion=enabled?'on':'off';
+    toggle.textContent=enabled?'Pausar satélite':'Animar satélite';
+  }
+  toggle.addEventListener('click',function(){
+    preference=root.dataset.satelliteMotion==='on'?'off':'on';
+    try{localStorage.setItem('avistar-satellite-motion',preference)}catch(e){}
+    render();
+  });
+  if(reduced.addEventListener)reduced.addEventListener('change',render);
+  else if(reduced.addListener)reduced.addListener(render);
+  render();
+})();
 </script></body></html>
