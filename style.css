@@ -65,3 +65,6 @@ main{width:min(100% - 28px,1180px);padding:38px 0 60px}
 @media(min-width:901px) and (max-width:1100px){.satellite-float{scale:.68}.orbit-art{top:0}}
 @media(max-width:900px){.orbit-art{display:none}}
 @media(prefers-reduced-motion:reduce){.satellite-float,.sat-signal i,.sat-status,.orbit-star{animation:none!important}.satellite-float{transform:none}}
+
+/* Manual library filters */
+.manual-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.manual-filters[hidden]{display:none}.manual-filters button{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;padding:9px 14px;cursor:pointer;transition:.18s}.manual-filters button:hover{color:var(--text);border-color:var(--cyan)}.manual-filters button.active{background:var(--surface2);border-color:var(--cyan);color:var(--cyan)}.manual-filters button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
