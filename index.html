@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=electrical-1"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green','white'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=white-theme-1"></head>
 <body>
     <div class="ambient one"></div>
     <div class="ambient two"></div>
@@ -9,7 +9,7 @@
             <span><b>Avistar</b><small>Central Operacional</small>
         </span>
     </a>
-        <div class="header-actions"><div class="status"><i></i>Acessos rápidos</div><label class="theme-control"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Tema</span><select id="theme-select" aria-label="Tema de cores"><option value="blue">Azul Dark</option><option value="orange">Laranja Dark</option><option value="green">Verde Dark</option></select></label></div>
+        <div class="header-actions"><div class="status"><i></i>Acessos rápidos</div><label class="theme-control"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Tema</span><select id="theme-select" aria-label="Tema de cores"><option value="blue">Azul Dark</option><option value="orange">Laranja Dark</option><option value="green">Verde Dark</option><option value="white">Branco Claro</option></select></label></div>
 </header>
 <main>
     <section class="hero">
@@ -49,7 +49,7 @@
     <span>Central Operacional • <i id="year"></i></span>
 </footer>
 <script>
-const themeSelect=document.querySelector('#theme-select');const themeMeta=document.querySelector('meta[name="theme-color"]');const themeColors={blue:'#07111f',orange:'#18110c',green:'#081711'};function applyTheme(theme){if(!Object.prototype.hasOwnProperty.call(themeColors,theme))theme='blue';document.documentElement.dataset.theme=theme;themeSelect.value=theme;themeMeta.content=themeColors[theme];try{localStorage.setItem('avistar-links-theme',theme)}catch(e){}}applyTheme(document.documentElement.dataset.theme||'blue');themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
+const themeSelect=document.querySelector('#theme-select');const themeMeta=document.querySelector('meta[name="theme-color"]');const themeColors={blue:'#07111f',orange:'#18110c',green:'#081711',white:'#ffffff'};function applyTheme(theme){if(!Object.prototype.hasOwnProperty.call(themeColors,theme))theme='blue';document.documentElement.dataset.theme=theme;themeSelect.value=theme;themeMeta.content=themeColors[theme];try{localStorage.setItem('avistar-links-theme',theme)}catch(e){}}applyTheme(document.documentElement.dataset.theme||'blue');themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
 const links=[
 ['Wialon Avistar','Plataforma principal de monitoramento','WA','monitoramento','https://portal.avistar.online/?lang=br',1],
 ['FullTrack','Acesso Águia Track Service','FT','monitoramento','https://fulltrackapp.com/emp/aguiats',1],
