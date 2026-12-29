@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=orbit-1"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Central de acessos do setor operacional da Avistar."><title>Central Operacional | Avistar</title><link rel="icon" href="logo_10752.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{var savedTheme=localStorage.getItem('avistar-links-theme');if(['blue','orange','green'].includes(savedTheme))document.documentElement.dataset.theme=savedTheme}catch(e){}</script><link rel="stylesheet" href="style.css?v=manuals-1"></head>
 <body>
     <div class="ambient one"></div>
     <div class="ambient two"></div>
@@ -30,12 +30,14 @@
         <button data-filter="gestao">Gestão</button>
         <button data-filter="tecnico">Técnico</button>
         <button data-filter="aprendizado">Aprendizado</button>
+        <button data-filter="manuais">Manuais</button>
     </nav>
     <section class="heading">
         <div><p class="eyebrow">FERRAMENTAS</p>
-            <h2>Central de acessos</h2></div>
+            <h2 id="section-title">Central de acessos</h2></div>
             <span id="counter"></span>
     </section>
+    <nav class="manual-filters" id="manual-filters" aria-label="Fabricantes de manuais" hidden><button data-vendor="all" class="active" aria-pressed="true">Todos</button><button data-vendor="suntech" aria-pressed="false">Suntech</button><button data-vendor="multiportal" aria-pressed="false">MultiPortal</button><button data-vendor="queclink" aria-pressed="false">Queclink</button></nav>
     <section class="grid" id="grid"></section>
     <div class="empty" id="empty" hidden><b>Nenhuma ferramenta encontrada</b>
         <span>Tente buscar por outro nome ou escolha outra categoria.</span>
@@ -89,6 +91,392 @@ const links=[
 ['Playlist técnica','Conteúdo de capacitação','PL','aprendizado','https://www.youtube.com/playlist?list=PLnoKFquRTMNiKSiPTgQ-dL4CxervHO1ki'],
 ['Gerador de Acessos Avistar','Gerador de cartões de login e senha','GA','gestao','gerador-avistar.html',1],
 ['Curso de programação','Aulas no YouTube','JS','aprendizado','https://www.youtube.com/watch?v=vEwPnjqWQ-g&list=PL2Fdisxwzt_d590u3uad46W-kHA0PTjjw&index=1']];
-const grid=document.querySelector('#grid');grid.innerHTML=links.map(x=>`<a class="card ${x[5]?'featured':''}" data-category="${x[3]}" href="${x[4]}" target="_blank" rel="noopener"><span class="icon">${x[2]}</span><span class="copy"><b>${x[0]}</b><small>${x[1]}</small></span><span class="arrow">↗</span></a>`).join('');
-const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')],buttons=[...document.querySelectorAll('.filters button')],counter=document.querySelector('#counter'),empty=document.querySelector('#empty');let category='all';const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function update(){const q=norm(search.value.trim());let n=0;cards.forEach(c=>{c.hidden=!((category==='all'||c.dataset.category===category)&&(!q||norm(c.textContent).includes(q)));if(!c.hidden)n++});counter.textContent=`${n} ${n===1?'acesso':'acessos'}`;empty.hidden=n!==0}buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;update()});search.oninput=update;document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();update()}};document.querySelector('#year').textContent=new Date().getFullYear();update();
+const manualLinks=[
+  [
+    "Suntech — Central de manuais Suntech",
+    "Portal oficial de manuais, programas, drivers e modelos",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/suporte",
+    1,
+    "suntech"
+  ],
+  [
+    "Suntech — ST340UR",
+    "Manual do usuário Rev. 2.2 (PDF — cópia externa)",
+    "ST",
+    "manuais",
+    "https://satlockrastreamentos.com.br/manuais/Manual_do_usuario_ST340UR%20Rev2.2.pdf",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST4315U 4G",
+    "Manual do usuário (PDF oficial)",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/public/media/arquivos/1704802527-20240109_manual_st4215u.pdf",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST4305 / ST8300 / ST8300R / ST8300H",
+    "Manual da família 4G Rev. 24 (PDF oficial)",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/public/media/arquivos/1764180641-manual_do_usuario_st4305_st8300_st8300r_rev24.pdf",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — iButton e identificação de motorista",
+    "Procedimento oficial de configuração (PDF)",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/public/media/arquivos/1717610020-procedimento_ibutton.pdf",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — Linha ST300 / ST310U / ST340U / ST340UR",
+    "Manuais de modelos legados — Getrak",
+    "ST",
+    "manuais",
+    "https://ajuda.getrak.com.br/hc/pt-br/articles/5201894417819-Linha-300-e-340U",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST4305 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st4305-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST4215U 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st4215u-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8310UM 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8310um-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8300 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8300-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST4945 portátil",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st4945-4g-portatil",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8395",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8395",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8300R 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8300r-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST6560",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st6560",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8310W 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8310w-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8310R 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8310r-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8210",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8210",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8300H + ST25",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8300h-4g-st25",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8380 4G",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8380-4g",
+    0,
+    "suntech"
+  ],
+  [
+    "Suntech — ST8230 Bluetooth",
+    "Página oficial do modelo — manuais e downloads",
+    "ST",
+    "manuais",
+    "https://www.suntechdobrasil.com.br/rastreadores/produto/st8230-4g-bluetooth",
+    0,
+    "suntech"
+  ],
+  [
+    "MultiPortal — Central de manuais MultiPortal",
+    "Manuais de usuário, especificações, ligações e configuradores por modelo",
+    "MP",
+    "manuais",
+    "https://www.mportal.com.br/suporte",
+    1,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Mini 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-mini-4g/manuais-pdf/manual_do_usuario_rst_mini_4g_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Mini LC 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-mini-lc-4g/manuais-pdf/manual_do_usuario_rst_mini-lc-4g_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Mini LC",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-mini-lc/manuais-pdf/manual_do_usuario_rst_mini-lc_pt.pdf.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Híbrido 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-hibrido/manuais-pdf/manual_do_usuario_rst_hibrido_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Plus 2G / 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-plus/manuais-pdf/manual_do_usuario_rst_plus_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Móvel RF 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-movel/manuais-pdf/manual_do_usuario_rst_movel_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST Isca GPS LoRa 4G",
+    "Manual do usuário (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-isca/isca-com-gps/manuais-pdf/manual_do_usuario_rst_isca_gps_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — RST OBDII",
+    "Especificações técnicas (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://cache.1gps.com.br/rastreadores/rst-obd-ll/rst-obd-ll_2g/manuais-pdf/especificacoes_tecnicas_rst_obdii_pt.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — Documentos RST",
+    "Diretório oficial: manuais, IPs, portas e notas de versão",
+    "MP",
+    "manuais",
+    "https://programas.1gps.com.br/DOCUMENTOS/",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — Manuais da plataforma",
+    "Biblioteca oficial de comandos, cercas, relatórios, cadastros e ocorrências",
+    "MP",
+    "manuais",
+    "https://programas.1gps.com.br/DOCUMENTOS/MANUAL_SOFTWARE/",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — Manual de comandos",
+    "Envio de comandos pela plataforma (PDF oficial)",
+    "MP",
+    "manuais",
+    "https://programas.1gps.com.br/DOCUMENTOS/MANUAL_SOFTWARE/Manual%20Rastreamento%20Comandos.pdf",
+    0,
+    "multiportal"
+  ],
+  [
+    "MultiPortal — Downloads MultiPortal",
+    "Configuradores, drivers, documentos e firmwares",
+    "MP",
+    "manuais",
+    "https://programas.1gps.com.br/",
+    0,
+    "multiportal"
+  ],
+  [
+    "Queclink — Central de manuais Queclink",
+    "Base de conhecimento oficial — alguns arquivos exigem login",
+    "QL",
+    "manuais",
+    "https://queclinkhelp.zendesk.com/hc/pt-br",
+    1,
+    "queclink"
+  ],
+  [
+    "Queclink — Configuração e guias Queclink",
+    "Documentação oficial de configuração e integração",
+    "QL",
+    "manuais",
+    "https://queclinkhelp.zendesk.com/hc/pt-br/categories/54299879592857-Configura%C3%A7%C3%A3o-e-Guias",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — Solicitar documentação Queclink",
+    "Orientação oficial para manuais, protocolos e ferramentas",
+    "QL",
+    "manuais",
+    "https://queclinkhelp.zendesk.com/hc/pt-br/articles/4403298217113-Antes-de-come%C3%A7armos",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV55 — Manual de instalação",
+    "Guia técnico Softruck em português",
+    "QL",
+    "manuais",
+    "https://ajuda.softruck.com/pt-BR/articles/7053723-manual-de-instalacao-gv55-queclink",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV55 — Manual do usuário",
+    "Manual legado em inglês (PDF — cópia FCCID)",
+    "QL",
+    "manuais",
+    "https://fccid.io/m/8d6ef72c0953c8fd057a03a0569dc16360a4542c434c8e012172d514836eb652.pdf",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV55 / GV55W",
+    "Ficha técnica da família (PDF oficial)",
+    "QL",
+    "manuais",
+    "https://www.queclink.com/sites/default/files/GV55%20Series%2020200413.pdf",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV57MG",
+    "Página técnica oficial do modelo",
+    "QL",
+    "manuais",
+    "https://www.queclink.com/product-detail/gv57mg",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV300",
+    "Página técnica oficial e acessórios",
+    "QL",
+    "manuais",
+    "https://www.queclink.com/product-detail/gv300",
+    0,
+    "queclink"
+  ],
+  [
+    "Queclink — GV350MG",
+    "Página técnica oficial em português",
+    "QL",
+    "manuais",
+    "https://www.queclink.com/ptbr/product-detail/gv350mg",
+    0,
+    "queclink"
+  ]
+];
+links.push(...manualLinks);
+const grid=document.querySelector('#grid');grid.innerHTML=links.map(x=>`<a class="card ${x[5]?'featured':''}" data-category="${x[3]}" data-vendor="${x[6]||''}" href="${x[4]}" target="_blank" rel="noopener"><span class="icon">${x[2]}</span><span class="copy"><b>${x[0]}</b><small>${x[1]}</small></span><span class="arrow">↗</span></a>`).join('');
+const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')],buttons=[...document.querySelectorAll('.filters button')],counter=document.querySelector('#counter'),empty=document.querySelector('#empty');let category='all',vendor='all';const manualFilters=document.querySelector('#manual-filters'),vendorButtons=[...manualFilters.querySelectorAll('button')],sectionTitle=document.querySelector('#section-title');const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function setVendor(value){vendor=value;vendorButtons.forEach(b=>{const active=b.dataset.vendor===vendor;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});}
+function update(){const q=norm(search.value.trim());let n=0;const isManual=category==='manuais';manualFilters.hidden=!isManual;sectionTitle.textContent=isManual?'Manuais técnicos':'Central de acessos';cards.forEach(c=>{const matchingCategory=category==='all'||c.dataset.category===category;const matchingVendor=!isManual||vendor==='all'||c.dataset.vendor===vendor;const matchingSearch=!q||norm(c.textContent+" "+(c.dataset.category==='manuais'?'manual manuais documentação suporte '+c.dataset.vendor:'')).includes(q);c.hidden=!(matchingCategory&&matchingVendor&&matchingSearch);if(!c.hidden)n++});counter.textContent=`${n} ${n===1?'acesso':'acessos'}`;empty.hidden=n!==0}
+buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===category));b.onclick=()=>{buttons.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});category=b.dataset.filter;setVendor('all');update()}});
+vendorButtons.forEach(b=>b.addEventListener('click',()=>{setVendor(b.dataset.vendor);update()}));
+search.oninput=update;document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();update()}};document.querySelector('#year').textContent=new Date().getFullYear();update();
 </script></body></html>
