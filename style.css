@@ -75,3 +75,12 @@ main{width:min(100% - 28px,1180px);padding:38px 0 60px}
 
 /* Independent document and electrical-access actions within equipment cards. */
 .device-card{flex-direction:column;align-items:stretch;gap:12px;justify-content:space-between}.device-main{display:flex;align-items:center;gap:15px;text-decoration:none;color:var(--text);min-width:0;flex:1}.device-main:focus-visible,.electrical-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}.device-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid var(--line);padding-top:10px}.electrical-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--featured-border);border-radius:8px;padding:7px 11px;background:var(--surface2);color:var(--cyan);font-size:12px;font-weight:700;text-decoration:none}.electrical-link:hover{border-color:var(--cyan);color:var(--text)}.device-actions small{color:var(--muted);font-size:11px;line-height:1.4}.device-card[hidden]{display:none}
+
+/* Tema claro: base branca, contraste alto e detalhes azul-petróleo. */
+:root[data-theme="white"]{color-scheme:light;--bg:#ffffff;--surface:#ffffff;--surface2:#eef4f8;--line:#d9e2ea;--text:#142638;--muted:#53677a;--blue:#1764b4;--cyan:#087c71;--shadow:0 12px 32px rgba(25,48,72,.09);--ambient-primary:#b4d5f5;--ambient-secondary:#b5e6da;--header-bg:rgba(255,255,255,.94);--brand-glow:rgba(23,100,180,.16);--status-color:#087c71;--status-glow:rgba(8,124,113,.12);--search-bg:#ffffff;--focus-border:#087c71;--focus-glow:rgba(8,124,113,.13);--placeholder:#63788a;--active-text:#ffffff;--card-bg:#ffffff;--card-hover-border:#55a99f;--featured-start:#e7f3ff;--featured-end:#f7fbff;--featured-border:#b8d5ec;--icon-start:#e1eefb;--icon-end:#d9f2eb;--icon-border:#bcdadf;--icon-text:#12645f;--arrow:#58788c}
+:root[data-theme="white"] .brand-mark{color:#fff}
+:root[data-theme="white"] .theme-control select{color-scheme:light}
+:root[data-theme="white"] .search kbd{background:#f1f5f9}
+:root[data-theme="white"] .filters button:not(.active):hover{border-color:var(--cyan)}
+:root[data-theme="white"] .card:hover{box-shadow:0 12px 28px rgba(25,48,72,.10)}
+:root[data-theme="white"] .ambient{opacity:.22}
