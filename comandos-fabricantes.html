@@ -10,7 +10,7 @@
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("catalog").textContent), $=id=>document.getElementById(id);
-const vendors=["Suntech","Queclink","SGBras","Getscale","Hikvision","Wiki FullTrack"];
+const vendors=["Suntech","Queclink","SGBras","Getscale"];
 const query=new URLSearchParams(location.search);let vendor=vendors.find(v=>v.toLowerCase()===(query.get("fabricante")||"").toLowerCase())||vendors[0], active=null, group=null, current=null;const memory={};
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function link(txt,url,cls){let a=node("a",txt,cls);a.href=url;if(/^https?:/.test(url)){a.target="_blank";a.rel="noopener noreferrer"}return a}
