@@ -33,6 +33,7 @@
         <button data-filter="aprendizado">Aprendizado</button>
         <button data-filter="manuais">Manuais</button>
         <button data-filter="comandos">Comandos</button>
+        <button data-filter="wiki">Wiki Avistar</button>
     </nav>
     <section class="heading">
         <div><p class="eyebrow">FERRAMENTAS</p>
@@ -52,6 +53,7 @@
 <script>
 const themeSelect=document.querySelector('#theme-select');const themeMeta=document.querySelector('meta[name="theme-color"]');const themeColors={blue:'#07111f',orange:'#18110c',green:'#081711',white:'#ffffff'};function applyTheme(theme){if(!Object.prototype.hasOwnProperty.call(themeColors,theme))theme='blue';document.documentElement.dataset.theme=theme;themeSelect.value=theme;themeMeta.content=themeColors[theme];try{localStorage.setItem('avistar-links-theme',theme)}catch(e){}}applyTheme(document.documentElement.dataset.theme||'blue');themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
 const links=[
+["Wiki Avistar","Base própria de equipamentos, especificações e procedimentos técnicos","WA","wiki","wiki-avistar.html",1],
 ["Comandos Suntech","PRG/CMD, linha ST-3XX e identificação iButton","ST","comandos","comandos-fabricantes.html?fabricante=Suntech",1],
 ["Comandos Queclink","GV55, GV55W, GV300, GV57MG e GV350MG","QC","comandos","comandos-fabricantes.html?fabricante=Queclink",1],
 ["Comandos SGBras","SW101, leitor RFID e Rotograma","SG","comandos","comandos-fabricantes.html?fabricante=SGBras",1],
@@ -573,7 +575,7 @@ grid.innerHTML=links.map(x=>{
 const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')],buttons=[...document.querySelectorAll('.filters button')],counter=document.querySelector('#counter'),empty=document.querySelector('#empty');let category='all',vendor='all';const manualFilters=document.querySelector('#manual-filters'),vendorButtons=[...manualFilters.querySelectorAll('button')],sectionTitle=document.querySelector('#section-title');const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function setVendor(value){vendor=value;vendorButtons.forEach(b=>{const active=b.dataset.vendor===vendor;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});}
 function update(){const q=norm(search.value.trim());let n=0;const isManual=category==='manuais';manualFilters.hidden=!isManual;sectionTitle.textContent=isManual?'Manuais técnicos':category==='comandos'?'Comandos técnicos':'Central de acessos';cards.forEach(c=>{const matchingCategory=category==='all'||c.dataset.category===category;const matchingVendor=!isManual||vendor==='all'||c.dataset.vendor===vendor;const matchingSearch=!q||norm(c.textContent+" "+(c.dataset.category==='manuais'?'manual manuais documentação suporte '+c.dataset.vendor:'')).includes(q);c.hidden=!(matchingCategory&&matchingVendor&&matchingSearch);if(!c.hidden)n++});counter.textContent=`${n} ${n===1?'acesso':'acessos'}`;empty.hidden=n!==0}
-buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===category));b.onclick=()=>{buttons.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});category=b.dataset.filter;setVendor('all');update()}});
+buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===category));b.onclick=()=>{if(b.dataset.filter==="wiki"){location.href="wiki-avistar.html";return;}buttons.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});category=b.dataset.filter;setVendor('all');update()}});
 vendorButtons.forEach(b=>b.addEventListener('click',()=>{setVendor(b.dataset.vendor);update()}));
 search.oninput=update;document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();update()}};document.querySelector('#year').textContent=new Date().getFullYear();update();
 </script>
